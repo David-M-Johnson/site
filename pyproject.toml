@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "david_cite"
+version = "0.2.0"
+description = "Citation-first GPT wrapper over David's local markdown corpus"
+readme = "README.md"
+authors = [{ name = "David Johnson" }]
+requires-python = ">=3.9"
+dependencies = [
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "pyyaml>=6.0.1",
+  "numpy>=1.26.4",
+  "requests>=2.32.3",
+  "httpx>=0.27.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.6",
+  "chainlit>=1.1.306",
+  "openai>=1.35.14",
+]
+
+[project.optional-dependencies]
+local = [
+  "sentence-transformers>=2.7.0",
+]
+dev = [
+  "pytest>=8.2.2",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+david-cite = "david_cite.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["E501"]

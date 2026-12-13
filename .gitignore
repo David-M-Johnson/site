@@ -1,0 +1,43 @@
+__pycache__/
+.pytest_cache/
+.pycache/
+.ruff_cache/
+.venv/
+.gcloud/
+.env
+.david_cite/
+*.pyc
+CHATBOT_SITE/
+apps/web/.next/
+apps/web/node_modules/
+apps/web/out/
+
+# Private chatbot sources and derived retrieval data never belong on GitHub.
+corpus/
+site_uploads/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Credentials, local runtime state, and generated output.
+.env*
+!.env.example
+**/.env*
+!**/.env.example
+.DS_Store
+.npm-cache/
+.wrangler/
+tmp/
+*.egg-info/
+*.log
+*.pem
+*.key
+node_modules/
+.next/
+out/
+
+# Exact duplicates of private corpus originals, retained locally for the live site.
+apps/web/public/images/writing/brownian-motion-and-thermal-diffusion.png
+apps/web/public/media/science/brownian-motion-and-thermal-diffusion/paper.pdf

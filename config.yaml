@@ -1,0 +1,98 @@
+corpus_dir: corpus
+db_path: .david_cite/db.sqlite3
+chunk_chars: 4200
+chunk_overlap_chars: 500
+
+embedding:
+  backend: openai
+  model: text-embedding-3-small
+  openai_base_url: ""
+  api_key_env: OPENAI_API_KEY
+  timeout_seconds: 60
+  ollama_url: http://localhost:11434
+  ollama_model: nomic-embed-text
+
+llm:
+  backend: openai-compatible
+  model_name: gpt-4o-mini
+  openai_base_url: ""
+  api_key_env: OPENAI_API_KEY
+  context_window: 128000
+  max_new_tokens: 700
+  temperature: 0.2
+  timeout_seconds: 120
+  max_retries: 4
+  retry_base_delay_seconds: 1.0
+
+retrieval:
+  top_k: 12
+  max_candidates: 80
+  min_score_threshold: 0.18
+  mmr: false
+  mmr_lambda: 0.72
+  candidate_multiplier: 4
+  hybrid_vec_weight: 0.65
+  hybrid_lex_weight: 0.35
+  short_query_lex_weight: 0.55
+  pin_boost: 0.08
+  pinned_sources:
+    - identity/
+    - career/resume.md
+    - career/
+
+answer:
+  min_similarity: 0.18
+  mean_min_similarity: 0.12
+  hedge_mean_score_threshold: 0.45
+  identity_min_top: 0.35
+  identity_hit_min_top: 0.28
+  identity_min_chars: 60
+  career_min_top: 0.32
+  career_min_mean: 0.26
+  career_min_chars_for_mean: 800
+  open_personal_min_top: 0.28
+  open_personal_min_chars: 1200
+  open_personal_partial_min_top: 0.24
+  open_personal_partial_min_chars: 900
+  writing_summary_min_chars: 1200
+  general_min_top: 0.30
+  general_min_mean: 0.24
+  general_min_chars: 700
+  min_evidence_tokens: 8
+  min_evidence_chars: 80
+  citation_sentences_window: 2
+  repair_min_top_score: 0.35
+  enable_citation_repair: true
+  enable_verifier: false
+  verifier_gray_zone_margin: 0.03
+
+prompt:
+  context_token_budget: 7000
+  style_chunk_char_limit: 2300
+
+debug:
+  log_dir: .david_cite/logs
+  eval_dir: .david_cite/eval
+  default_debug: false
+  snippet_preview_chars: 180
+  include_prompt_in_logs: true
+
+rate_limit:
+  burst_max_requests: 8
+  burst_window_seconds: 60
+  sustained_max_requests: 30
+  sustained_window_seconds: 3600
+  max_in_flight: 2
+  trust_x_forwarded_for: false
+
+publication:
+  public_only: false
+  include_biography: false
+  public_globs:
+    - identity/about.md
+    - identity/now.md
+    - career/resume.md
+    - writing/*.md
+    - writing/**/*.md
+  private_globs:
+    - biography/**

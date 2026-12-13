@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "personalwebsite-domain-redirects",
+  "main": "./src/domain-redirect-worker.ts",
+  "compatibility_date": "2026-08-31",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "www.davidmcqueston.com", "custom_domain": true },
+    { "pattern": "mcqueston.com", "custom_domain": true },
+    { "pattern": "www.mcqueston.com", "custom_domain": true },
+    { "pattern": "dmj68.org", "custom_domain": true },
+    { "pattern": "www.dmj68.org", "custom_domain": true }
+  ]
+}
